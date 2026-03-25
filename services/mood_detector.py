@@ -9,3 +9,4 @@ analyze the mood of this message:
 Return only one:
 Interested / Neutral / Bored / Dry
 """
+    return call_llm(prompt)

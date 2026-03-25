@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-API_KEY = os.getenv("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")
+API_KEY = os.getenv("NVIDIA_API_KEY", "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")
 
 def call_llm(prompt):
     url ="https://integrate.api.nvidia.com/v1/chat/completions"
@@ -15,9 +15,9 @@ def call_llm(prompt):
     }
 
     payload = {
-        "model" : "meta/llama-4-maverick-17b-128e-instruct" 
+        "model" : "meta/llama-4-maverick-17b-128e-instruct",
         "messages" : [{"role":"user","content": prompt}],
-        "max_tokens": 300,
+        "max_tokens": 700,
         "temperature": 0.7,
         #"top_p": 1.00,
         #"frequency_penalty": 0.00,

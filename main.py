@@ -9,7 +9,7 @@ app = FastAPI()
 
 @app.get("/")
 def home():
-    return("message" : "Rizzlord is alive")
+    return {"message": "Rizzlord is alive"}
 
 @app.post("/chat")
 async def chat(message: str):
@@ -30,7 +30,7 @@ async def chat(message: str):
 
 @app.post("/screenshot")
 async def screenshot(file: UploadFile = File(...)):
-    path = f"temp_(file.filename)"
+    path = f"temp_{file.filename}"
     with open(path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
