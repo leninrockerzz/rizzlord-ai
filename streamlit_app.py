@@ -1,9 +1,8 @@
 import streamlit as st
 import os
 import shutil
-from services.rizz_generator import generate_rizz, generate_interest_rizz
+from services.rizz_generator import generate_rizz, generate_pickup_line
 from services.cringe_filter import anti_cringe
-from services.vision import extract_text
 from services.mood_detector import detect_mood
 
 st.set_page_config(page_title="Rizzlord AI", page_icon="👑", layout="centered")
@@ -89,7 +88,7 @@ st.markdown("""
 st.markdown("<div class='main-title'>Rizzlord AI 👑</div>", unsafe_allow_html=True)
 st.markdown("<div class='sub-title'>Your personal AI wingman. Never send a dry text again.</div>", unsafe_allow_html=True)
 
-tab1, tab2, tab3 = st.tabs(["💬 Text Chat", "📸 Screenshot Rizz", "🎯 Interest Rizz"])
+tab1, tab2 = st.tabs(["💬 Text Chat", "💘 Pickup Line Generator"])
 
 with tab1:
     st.markdown("### Context Setup")
@@ -123,70 +122,22 @@ with tab1:
                     st.error(f"Failed to generate: {str(e)}")
 
 with tab2:
-    st.markdown("### Let me see what we're working with")
-    uploaded_file = st.file_uploader("Upload a screenshot of the chat", type=['jpg', 'jpeg', 'png'])
+    st.markdown("### Generate a clever pickup line based on their interest!")
+    crush_interest = st.text_input("What are they into or what's their major?", placeholder="e.g., C programming, gym, coffee...", value="C programming", key="ci2")
     
-    user_p2 = st.text_input("Your vibe (optional)", placeholder="funny", value="funny", key="up2")
-    crush_p2 = st.text_input("Their vibe (optional)", placeholder="dry", value="dry", key="cp2")
-    
-    if st.button("Analyze Screenshot 📸", key="img_rizz"):
-        if not uploaded_file:
-            st.error("Please upload a screenshot first!")
-        else:
-            with st.spinner("Reading texts and cooking up rizz..."):
-                try:
-                    # Save temp file
-                    path = f"temp_{uploaded_file.name}"
-                    with open(path, "wb") as buffer:
-                        shutil.copyfileobj(uploaded_file, buffer)
-                    
-                    # Process
-                    text = extract_text(path)
-                    
-                    st.info(f"**Extracted Text:** {text}")
-                    
-                    if not text.strip():
-                        st.warning("Couldn't read any text from the image.")
-                    else:
-                        mood = detect_mood(text)
-                        rizz_draft = generate_rizz(user_p2, crush_p2, text, mood)
-                        final_rizz = anti_cringe(rizz_draft)
-                        
-                        st.markdown(f"""
-                        <div class="rizz-card">
-                            <div class="mood-badge">Detected Mood: {mood}</div>
-                            <h4 style="color:white; margin-bottom:10px;">The Play:</h4>
-                            <p style="white-space: pre-wrap; font-size: 1.1em; color:#f8f9fa;">{final_rizz}</p>
-                        </div>
-                        """, unsafe_allow_html=True)
-                        
-                    # Cleanup
-                    if os.path.exists(path):
-                        os.remove(path)
-                        
-                except Exception as e:
-                    st.error(f"Failed to process screenshot: {str(e)}")
-
-with tab3:
-    st.markdown("### Generate an opener based on their vibe!")
-    u_personality = st.text_input("Your vibe", placeholder="e.g., confident and chill", value="confident", key="up3")
-    crush_interest = st.text_input("What are they into?", placeholder="e.g., anime, gym, coffee, dogs...", value="gym", key="ci3")
-    crush_mood = st.selectbox("What's their mood right now?", ["Happy", "Bored", "Sad", "Stressed", "Mysterious", "Neutral"], key="cm3")
-    
-    if st.button("Generate Cold Rizz 🧊✨", key="interest_rizz"):
+    if st.button("Generate Pickup Line 💘", key="pickup_line_btn"):
         if not crush_interest.strip():
             st.error("Please enter what they are into!")
         else:
-            with st.spinner("Cooking up the perfect opener..."):
+            with st.spinner("Cooking up some clever lines..."):
                 try:
-                    rizz_draft = generate_interest_rizz(u_personality, crush_interest, crush_mood)
-                    final_rizz = anti_cringe(rizz_draft)
+                    pickup_lines = generate_pickup_line(crush_interest)
                     
                     st.markdown(f"""
                     <div class="rizz-card">
-                        <div class="mood-badge">Mood: {crush_mood} | Interest: {crush_interest}</div>
-                        <h4 style="color:white; margin-bottom:10px;">The Play:</h4>
-                        <p style="white-space: pre-wrap; font-size: 1.1em; color:#f8f9fa;">{final_rizz}</p>
+                        <div class="mood-badge">Interest: {crush_interest}</div>
+                        <h4 style="color:white; margin-bottom:10px;">The Lines:</h4>
+                        <p style="white-space: pre-wrap; font-size: 1.1em; color:#f8f9fa;">{pickup_lines}</p>
                     </div>
                     """, unsafe_allow_html=True)
                 except Exception as e:

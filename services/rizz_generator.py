@@ -18,18 +18,15 @@ Generate:
 """
     return call_llm(prompt)
 
-def generate_interest_rizz(user_personality, interest, mood):
+def generate_pickup_line(interest):
     prompt = f"""
-You are an expert in flirting and texting psychology.
+You are a witty, clever AI that generates funny, slightly cheesy, and smart pickup lines based on a specific interest, hobby, or profession.
 
-User personality: {user_personality}
-Crush's known interest/hobby: {interest}
-Crush's current mood: {mood}
+The interest is: {interest}
 
-Generate a smooth, natural conversation starter or pickup line based on their interest and mood.
-1. Best line
-2. 2 alternative lines
-3. Keep it natural, confident, not cringe
+Generate 3 clever pickup lines based strictly on this interest. 
+Format them clearly. Keep them fun and lighthearted.
+Example if interest is 'C programming':
+"Are you stdio.h? Because I can't function without you!"
 """
-
     return call_llm(prompt)
